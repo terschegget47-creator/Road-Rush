@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Road Rush</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <section class="game-panel">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Arcade Runner</p>
+          <h1>Road Rush</h1>
+        </div>
+        <div class="hud">
+          <button id="pauseButton" class="pause-button" type="button">Pauze</button>
+          <div class="hud-card">
+            <span class="hud-label">Speler</span>
+            <strong id="currentPlayer">-</strong>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">Level</span>
+            <strong id="level">1</strong>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">Topscore</span>
+            <strong id="bestScore">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Auto runner spel"></canvas>
+
+        <div id="startScreen" class="screen visible">
+          <div class="screen-card">
+            <p class="eyebrow">Beginscherm</p>
+            <h2>Start je rit</h2>
+            <p class="screen-text">Kies je naam en auto. Daarna ontwijk je vallende verkeersborden zo lang mogelijk.</p>
+
+            <label class="field-label" for="playerName">Jouw naam</label>
+            <input id="playerName" class="text-input" type="text" maxlength="18" placeholder="Bijv. m4e of m4d pws">
+
+            <p class="field-label">Kies je auto</p>
+            <div class="car-grid">
+              <button class="car-option selected" type="button" data-car="red">
+                <span class="car-preview red"></span>
+                <span>Hydra Flame</span>
+              </button>
+              <button class="car-option" type="button" data-car="blue">
+                <span class="car-preview blue"></span>
+                <span>Ice Cell</span>
+              </button>
+              <button class="car-option" type="button" data-car="green">
+                <span class="car-preview green"></span>
+                <span>Neo Lime</span>
+              </button>
+            </div>
+
+            <button id="startButton" class="primary-button" type="button">Spelen</button>
+          </div>
+        </div>
+
+        <div id="gameOverScreen" class="screen">
+          <div class="screen-card">
+            <p class="eyebrow">Game Over</p>
+            <h2>Je bent geraakt</h2>
+            <p id="gameOverText" class="screen-text">Je score: 0</p>
+            <div class="game-over-actions">
+              <button id="retryButton" class="primary-button" type="button">Opnieuw</button>
+              <button id="backButton" class="secondary-button" type="button">Terug naar start</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizScreen" class="screen">
+          <div class="screen-card quiz-card">
+            <div class="quiz-topline">
+              <p class="eyebrow">Waterstof Quiz</p>
+              <span class="quiz-badge">200 punten ronde</span>
+            </div>
+            <h2 id="quizQuestion">Vraag</h2>
+            <div id="quizAnswers" class="quiz-answers"></div>
+            <p id="quizFeedback" class="screen-text quiz-feedback"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <p class="eyebrow">Nummer 1</p>
+        <h2>Beste speler</h2>
+        <div class="champion-box">
+          <strong id="leaderName">Nog niemand</strong>
+          <span id="leaderScore">0 punten</span>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <p class="eyebrow">Top 5</p>
+        <h2>Highscores</h2>
+        <ol id="leaderboard" class="leaderboard"></ol>
+      </div>
+
+      <div class="side-card">
+        <p class="eyebrow">Besturing</p>
+        <h2>Zo speel je</h2>
+        <p>Gebruik `A` / `D` of de pijltjes links en rechts om van baan te wisselen.</p>
+        <p>Spring met `spatie` of pijltje omhoog over lage gevaren heen.</p>
+        <p>De auto blijft onderin in het midden van het scherm en de borden vallen naar beneden.</p>
+        <p>Hoe langer je leeft, hoe sneller het spel wordt.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
